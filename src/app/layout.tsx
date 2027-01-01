@@ -68,7 +68,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#F7F2F4] text-espresso-deep antialiased selection:bg-maroon selection:text-white dark:bg-[#070507] dark:text-[#F7F1F3] dark:selection:bg-gold dark:selection:text-espresso-deep">
+      <body className="min-h-screen bg-[#FAF3EC] text-espresso-deep antialiased selection:bg-maroon selection:text-white dark:bg-[#090706] dark:text-[#F7F1F3] dark:selection:bg-gold dark:selection:text-espresso-deep">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

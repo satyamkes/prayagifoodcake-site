@@ -55,7 +55,7 @@ export function PageLoader() {
       role="status"
       aria-live="polite"
       aria-label="Loading PrayagiFood Cakes"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F7F2F4] transition-opacity duration-500 ease-out dark:bg-[#070507] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF3EC] transition-opacity duration-500 ease-out dark:bg-[#090706] ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -67,7 +67,7 @@ export function PageLoader() {
         {/* Logo seal inside revolving gold & berry ring */}
         <div className="relative flex h-36 w-36 items-center justify-center rounded-full p-[3px] shadow-card sm:h-44 sm:w-44">
           <div className="loader-ring absolute inset-0 rounded-full" />
-          <div className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-[#FCF9FA] p-2 dark:bg-[#120D10]">
+          <div className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-[#FFF8F2] p-2 dark:bg-[#140F0B]">
             <img
               src="/images/brand/logo-seal.png"
               alt="PrayagiFood Cakes"

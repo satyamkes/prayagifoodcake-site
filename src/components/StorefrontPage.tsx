@@ -59,14 +59,14 @@ export function StorefrontPage({
   const whatsappHref = getWhatsAppHref();
 
   return (
-    <div className="min-h-screen bg-[#F7F2F4] pb-8 text-espresso-deep dark:bg-[#070507] dark:text-[#F7F1F3] sm:pb-12">
+    <div className="min-h-screen bg-[#FAF3EC] pb-8 text-espresso-deep dark:bg-[#090706] dark:text-[#F7F1F3] sm:pb-12">
       <PageLoader />
       <CakeCursorEffect />
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl space-y-5 px-2.5 pt-3.5 sm:space-y-8 sm:px-6 sm:pt-6">
         {/* 2. HERO SECTION CONTAINER */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12">
+        <section className="relative overflow-hidden rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:rounded-3xl sm:p-10 lg:p-12">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-7">
               <RevealOnScroll>
@@ -104,7 +104,7 @@ export function StorefrontPage({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#DEC8CE] bg-[#FCF4F6] px-5 py-3.5 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#191216] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#E4CFC0] bg-[#FFF8F2] px-5 py-3.5 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#201812] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep sm:w-auto"
                     >
                       <MessageCircle className="h-4 w-4" />
                       {t.hero.whatsapp}
@@ -157,7 +157,7 @@ export function StorefrontPage({
         {/* 4. MEET THE CHEF */}
         <section id="chef">
           <RevealOnScroll>
-            <div className="grid items-center gap-7 rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:gap-12 sm:rounded-3xl sm:p-10 lg:grid-cols-12 lg:p-12">
+            <div className="grid items-center gap-7 rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:gap-12 sm:rounded-3xl sm:p-10 lg:grid-cols-12 lg:p-12">
                 <div className="min-w-0 lg:col-span-5">
                   <ImagePlaceholder
                     imageUrl={chefImageUrl}
@@ -206,7 +206,7 @@ export function StorefrontPage({
                   </div>
 
                   {/* Chef's YouTube & Instagram */}
-                  <div className="mt-8 rounded-2xl border border-[#E8DCE0] bg-[#FCF8F9] p-5 dark:border-gold/15 dark:bg-[#151013]">
+                  <div className="mt-8 rounded-2xl border border-[#EFE1D5] bg-[#FFF8F2] p-5 dark:border-gold/15 dark:bg-[#18130F]">
                     <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-terracotta dark:text-gold sm:text-sm">
                       {t.chef.kitchenLabel}
                     </p>
@@ -254,7 +254,7 @@ export function StorefrontPage({
         {/* 6. HOW TO PREORDER (3 Steps) */}
         <section
           id="how-to-order"
-          className="rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
+          className="rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:rounded-3xl sm:p-10 lg:p-12"
         >
           <div>
             <RevealOnScroll>
@@ -278,7 +278,7 @@ export function StorefrontPage({
         {/* 7. DELIVERY & CONTACT */}
         <section
           id="contact"
-          className="rounded-2xl border border-[#E4D1D7] bg-gradient-to-br from-[#FCF5F7] via-[#F9EEF1] to-[#F6EFE6] p-4 text-espresso-deep shadow-card dark:border-gold/20 dark:from-[#160E12] dark:via-[#120C10] dark:to-[#0C090B] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-10 lg:p-12"
+          className="rounded-2xl border border-[#EFE1D5] bg-gradient-to-br from-[#FFF8F2] via-[#FBF0E4] to-[#F9E9D8] p-4 text-espresso-deep shadow-card dark:border-gold/20 dark:from-[#1C140E] dark:via-[#16100C] dark:to-[#110D0A] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-10 lg:p-12"
         >
           <div>
             <RevealOnScroll>
@@ -300,7 +300,7 @@ export function StorefrontPage({
                     {t.contact.areas.map((area) => (
                       <span
                         key={area}
-                        className="rounded-full border border-[#E2CFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-maroon shadow-sm dark:border-gold/25 dark:bg-white/[0.06] dark:text-[#F7F1F3]"
+                        className="rounded-full border border-[#E7D4C3] bg-white px-3.5 py-1.5 text-xs font-medium text-maroon shadow-sm dark:border-gold/25 dark:bg-white/[0.06] dark:text-[#F7F1F3]"
                       >
                         {area}
                       </span>
@@ -309,7 +309,7 @@ export function StorefrontPage({
                 </div>
 
                 <div className="min-w-0 lg:col-span-6">
-                  <div className="rounded-2xl border border-[#E8DCE0] bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#0C090B] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-9">
+                  <div className="rounded-2xl border border-[#EFE1D5] bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#110D0A] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-9">
                     <h3 className="font-serif text-2xl font-semibold text-maroon dark:text-gold-light">
                       {t.contact.cardTitle}
                     </h3>

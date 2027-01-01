@@ -11,9 +11,9 @@ const config: Config = {
     extend: {
       colors: {
         cream: {
-          DEFAULT: "#F7F2F4",
-          dark: "#EDE3E6",
-          light: "#FCF9FA",
+          DEFAULT: "#FAF3EC",
+          dark: "#F2E4D6",
+          light: "#FFF8F2",
         },
         maroon: {
           DEFAULT: "#6B213A",

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --bg-cream: #f7f2f4;
+  --bg-cream: #faf3ec;
   --maroon: #6b213a;
   --espresso: #34232a;
   --espresso-deep: #261a1f;
@@ -13,18 +13,18 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #f7f2f4;
+  background-color: #faf3ec;
   color: #261a1f;
 }
 
 html.dark {
-  background-color: #070507;
+  background-color: #090706;
   color: #f7f1f3;
   color-scheme: dark;
 }
 
 body {
-  background-color: #f7f2f4;
+  background-color: #faf3ec;
   color: #261a1f;
   font-family: var(--font-poppins), system-ui, sans-serif;
   overflow-x: clip;
@@ -32,7 +32,7 @@ body {
 }
 
 html.dark body {
-  background-color: #070507;
+  background-color: #090706;
   color: #f7f1f3;
 }
 

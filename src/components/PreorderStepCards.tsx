@@ -43,7 +43,7 @@ export function PreorderStepCards() {
               >
                 {/* FRONT FACE: Step Number, Icon, and Title */}
                 <div
-                  className={`backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-[#E6D9DD] bg-[#FCF8F9] p-6 shadow-sm transition-colors group-hover:border-gold/65 dark:border-gold/15 dark:bg-[#151013] dark:group-hover:border-gold/45 sm:p-7 ${
+                  className={`backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-[#EFE1D5] bg-[#FFF8F2] p-6 shadow-sm transition-colors group-hover:border-gold/65 dark:border-gold/15 dark:bg-[#18130F] dark:group-hover:border-gold/45 sm:p-7 ${
                     isFlipped ? "pointer-events-none" : ""
                   }`}
                 >

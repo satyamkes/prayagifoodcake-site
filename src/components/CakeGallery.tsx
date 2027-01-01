@@ -141,7 +141,7 @@ export function CakeGalleryAndPreorder({
     <>
       <section
         id="cakes"
-        className="rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
+        className="rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:rounded-3xl sm:p-10 lg:p-12"
       >
         <div>
           <RevealOnScroll>
@@ -194,8 +194,8 @@ export function CakeGalleryAndPreorder({
                     }
                     className={`group relative flex aspect-[4/4] w-full flex-col justify-end overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card motion-reduce:transform-none motion-reduce:transition-none sm:aspect-[4/5] ${
                       isSelected
-                        ? "border-maroon ring-2 ring-maroon ring-offset-2 ring-offset-white dark:border-gold dark:ring-gold dark:ring-offset-[#0F0B0E]"
-                        : "border-[#E6D9DD] shadow-sm hover:border-gold/75 dark:border-gold/20"
+                        ? "border-maroon ring-2 ring-maroon ring-offset-2 ring-offset-white dark:border-gold dark:ring-gold dark:ring-offset-[#120E0B]"
+                        : "border-[#EFE1D5] shadow-sm hover:border-gold/75 dark:border-gold/20"
                     }`}
                   >
                     {cat.imageUrl ? (
@@ -294,7 +294,7 @@ export function CakeGalleryAndPreorder({
               return (
                 <article
                   key={cake.id}
-                  className={`group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#EAE0E3] bg-[#FCF8F9] p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/80 hover:shadow-card motion-reduce:transform-none motion-reduce:transition-none dark:border-gold/15 dark:bg-[#151013] dark:hover:border-gold/55 ${
+                  className={`group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#EFE1D5] bg-[#FFF8F2] p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/80 hover:shadow-card motion-reduce:transform-none motion-reduce:transition-none dark:border-gold/15 dark:bg-[#18130F] dark:hover:border-gold/55 ${
                     isSpotlight
                       ? "sm:col-span-2 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-4"
                       : ""
@@ -302,7 +302,7 @@ export function CakeGalleryAndPreorder({
                 >
                   {/* Inset rounded photo frame — click to zoom */}
                   <div
-                    className={`relative overflow-hidden rounded-2xl bg-cream-dark dark:bg-[#1A1317] ${
+                    className={`relative overflow-hidden rounded-2xl bg-cream-dark dark:bg-[#201812] ${
                       isSpotlight
                         ? "aspect-[4/3] lg:col-span-6 lg:aspect-auto lg:min-h-[300px]"
                         : "aspect-[4/3] w-full"
@@ -342,7 +342,7 @@ export function CakeGalleryAndPreorder({
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent"
                     />
 
-                    <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-gold/40 bg-white/95 px-3.5 py-1 text-xs font-bold tracking-tight text-maroon shadow-md backdrop-blur-sm dark:border-gold/30 dark:bg-[#0F0B0E]/90 dark:text-gold-light">
+                    <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-gold/40 bg-white/95 px-3.5 py-1 text-xs font-bold tracking-tight text-maroon shadow-md backdrop-blur-sm dark:border-gold/30 dark:bg-[#120E0B]/90 dark:text-gold-light">
                       ₹{cake.price}
                       {t.perKg}
                     </span>
@@ -410,7 +410,7 @@ export function CakeGalleryAndPreorder({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Order ${cake.name} on WhatsApp`}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#DEC8CE] bg-[#FCF4F6] px-3.5 py-2.5 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#191216] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E4CFC0] bg-[#FFF8F2] px-3.5 py-2.5 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#201812] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           {t.whatsapp}
@@ -448,7 +448,7 @@ export function CakeGalleryAndPreorder({
           }}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
         >
-          <div className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#E6D9DD] bg-white shadow-2xl dark:border-gold/25 dark:bg-[#0F0B0E]">
+          <div className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#EFE1D5] bg-white shadow-2xl dark:border-gold/25 dark:bg-[#120E0B]">
             {/* Close Button */}
             <button
               type="button"
@@ -498,7 +498,7 @@ export function CakeGalleryAndPreorder({
             </div>
 
             {/* Info & quick actions */}
-            <div className="flex flex-col justify-between gap-4 border-t border-[#EAE0E3] bg-white p-4 dark:border-gold/15 dark:bg-[#0F0B0E] sm:flex-row sm:items-center sm:p-5">
+            <div className="flex flex-col justify-between gap-4 border-t border-[#EFE1D5] bg-white p-4 dark:border-gold/15 dark:bg-[#120E0B] sm:flex-row sm:items-center sm:p-5">
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-terracotta dark:text-gold">
                   <span>
@@ -538,7 +538,7 @@ export function CakeGalleryAndPreorder({
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#DEC8CE] bg-[#FCF4F6] px-4 py-2.5 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#191216] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E4CFC0] bg-[#FFF8F2] px-4 py-2.5 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#201812] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   {t.whatsapp}

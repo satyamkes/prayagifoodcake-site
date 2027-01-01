@@ -135,7 +135,7 @@ export function HeroCakeShowcase({ slides }: HeroCakeShowcaseProps) {
   const current = slides[activeIndex];
 
   return (
-    <div className="relative rounded-3xl border border-[#E6D9DD] bg-[#FCF8F9] p-4 shadow-card dark:border-gold/20 dark:bg-[#151013]">
+    <div className="relative rounded-3xl border border-[#EFE1D5] bg-[#FFF8F2] p-4 shadow-card dark:border-gold/20 dark:bg-[#18130F]">
       <div
         role="button"
         tabIndex={0}

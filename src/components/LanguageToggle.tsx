@@ -9,7 +9,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label="Language switcher"
-      className="inline-flex h-9 items-center rounded-full border border-[#E2D4D8] bg-[#FAF6F7] p-0.5 text-[11px] font-semibold dark:border-gold/25 dark:bg-[#161013] sm:h-10 sm:text-xs"
+      className="inline-flex h-9 items-center rounded-full border border-[#EFE1D5] bg-[#FFF8F2] p-0.5 text-[11px] font-semibold dark:border-gold/25 dark:bg-[#18130F] sm:h-10 sm:text-xs"
     >
       <button
         type="button"

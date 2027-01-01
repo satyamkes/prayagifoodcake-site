@@ -9,29 +9,29 @@ const CARD_STYLES = [
     frameClass: "bg-gold/25 dark:bg-gold/20",
     beamClass: "revolving-light-beam",
     bgClass:
-      "bg-white text-espresso-deep dark:bg-[#100C0F] dark:text-[#F7F1F3]",
+      "bg-white text-espresso-deep dark:bg-[#110D0A] dark:text-[#F7F1F3]",
     eyebrowClass: "text-maroon dark:text-gold-light",
     numberClass: "text-terracotta dark:text-gold",
     titleClass: "text-maroon dark:text-gold-light",
     bodyClass: "text-espresso-deep/80 dark:text-[#F7F1F3]/80",
-    boxClass: "bg-[#FCF7F8] dark:bg-[#171216]",
-    boxFrameClass: "bg-[#E6D5DA] dark:bg-gold/20",
+    boxClass: "bg-[#FFF8F2] dark:bg-[#18130F]",
+    boxFrameClass: "bg-[#EFE1D5] dark:bg-gold/20",
     checkClass:
       "bg-maroon/10 text-maroon dark:bg-gold/20 dark:text-gold-light",
     highlightTextClass: "text-espresso-deep/90 dark:text-[#F7F1F3]/90",
     icon: Award,
   },
   {
-    frameClass: "bg-[#E3D3D8] dark:bg-gold/20",
+    frameClass: "bg-[#E7D4C3] dark:bg-gold/20",
     beamClass: "revolving-light-beam",
     bgClass:
-      "bg-[#FCF6F7] text-espresso-deep dark:bg-[#150F13] dark:text-[#F7F1F3]",
+      "bg-[#FFF8F2] text-espresso-deep dark:bg-[#18130F] dark:text-[#F7F1F3]",
     eyebrowClass: "text-terracotta dark:text-gold-light",
     numberClass: "text-maroon dark:text-gold",
     titleClass: "text-maroon dark:text-gold-light",
     bodyClass: "text-espresso-deep/80 dark:text-[#F7F1F3]/80",
-    boxClass: "bg-[#F6ECEF] dark:bg-[#1C1519]",
-    boxFrameClass: "bg-[#DECBD1] dark:bg-gold/20",
+    boxClass: "bg-[#F9E9D8] dark:bg-[#201812]",
+    boxFrameClass: "bg-[#E4CFC0] dark:bg-gold/20",
     checkClass:
       "bg-terracotta/15 text-terracotta dark:bg-gold/20 dark:text-gold-light",
     highlightTextClass: "text-espresso-deep/90 dark:text-[#F7F1F3]/90",
@@ -61,7 +61,7 @@ const CARD_STYLES = [
     numberClass: "text-cream/75",
     titleClass: "text-white dark:text-gold-light",
     bodyClass: "text-cream/85",
-    boxClass: "bg-[#1A1014] dark:bg-[#100C0F]",
+    boxClass: "bg-[#1A1014] dark:bg-[#110D0A]",
     boxFrameClass: "bg-espresso/40 dark:bg-gold/25",
     checkClass: "bg-gold/25 text-gold-light",
     highlightTextClass: "text-cream/95",
@@ -76,7 +76,7 @@ export function WhySangamStack() {
   return (
     <section
       id="why-sangam"
-      className="relative rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
+      className="relative rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:rounded-3xl sm:p-10 lg:p-12"
     >
       <div>
         <div className="mb-8 max-w-2xl sm:mb-12">
@@ -89,7 +89,7 @@ export function WhySangamStack() {
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
             {t.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-espresso-deep/80 dark:text-[#F6EFE6]/80">
+          <p className="mt-4 text-base leading-relaxed text-espresso-deep/80 dark:text-[#F9E9D8]/80">
             {t.subtitle}
           </p>
         </div>

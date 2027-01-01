@@ -35,8 +35,8 @@ export function Navbar() {
       <div
         className={`w-full rounded-2xl border transition-all duration-300 sm:rounded-3xl ${
           scrolled
-            ? "border-[#E6D9DD] bg-white/95 shadow-card backdrop-blur-md dark:border-gold/20 dark:bg-[#0F0B0E]/95"
-            : "border-[#EAE0E3] bg-white/92 shadow-warm backdrop-blur-sm dark:border-gold/15 dark:bg-[#0F0B0E]/92"
+            ? "border-[#EFE1D5] bg-white/95 shadow-card backdrop-blur-md dark:border-gold/20 dark:bg-[#120E0B]/95"
+            : "border-[#EFE1D5] bg-white/92 shadow-warm backdrop-blur-sm dark:border-gold/15 dark:bg-[#120E0B]/92"
         }`}
       >
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-7 sm:py-3">

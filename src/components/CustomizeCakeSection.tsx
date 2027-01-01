@@ -105,7 +105,7 @@ export function CustomizeCakeSection({
   return (
     <section
       id="customize"
-      className="rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
+      className="rounded-2xl border border-[#EFE1D5] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#120E0B] sm:rounded-3xl sm:p-10 lg:p-12"
     >
       <div>
         <div className="max-w-2xl">
@@ -118,17 +118,17 @@ export function CustomizeCakeSection({
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
             {t.title}
           </h2>
-          <p className="mt-3.5 text-sm leading-relaxed text-espresso-deep/75 dark:text-[#F6EFE6]/75 sm:text-base">
+          <p className="mt-3.5 text-sm leading-relaxed text-espresso-deep/75 dark:text-[#F9E9D8]/75 sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
           {/* Left: Calm, Airy Customizer Controls */}
-          <div className="min-w-0 space-y-7 rounded-2xl border border-[#EAE0E3] bg-[#FCF8F9] p-5 dark:border-gold/15 dark:bg-[#151013] sm:rounded-3xl sm:p-8 lg:col-span-8">
+          <div className="min-w-0 space-y-7 rounded-2xl border border-[#EFE1D5] bg-[#FFF8F2] p-5 dark:border-gold/15 dark:bg-[#18130F] sm:rounded-3xl sm:p-8 lg:col-span-8">
             {/* 1. Occasion Style */}
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                 {t.step1}
               </p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -153,14 +153,14 @@ export function CustomizeCakeSection({
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             selected
                               ? "bg-maroon text-cream dark:bg-gold dark:text-espresso-deep"
-                              : "bg-[#F5ECF0] text-maroon dark:bg-white/10 dark:text-gold-light"
+                              : "bg-[#F9E9D8] text-maroon dark:bg-white/10 dark:text-gold-light"
                           }`}
                         >
                           ₹{item.pricePerKg}
                           {perKg}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+                      <p className="mt-1.5 text-xs leading-relaxed text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                         {item.note}
                       </p>
                     </button>
@@ -174,7 +174,7 @@ export function CustomizeCakeSection({
               <div>
                 <label
                   htmlFor="custom-flavor"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65"
                 >
                   {t.step2}
                 </label>
@@ -183,7 +183,7 @@ export function CustomizeCakeSection({
                     id="custom-flavor"
                     value={flavor}
                     onChange={(e) => setFlavor(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-gold/25 bg-white py-2.5 pl-3.5 pr-10 text-base text-espresso-deep transition focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6] dark:focus:border-gold sm:text-sm"
+                    className="w-full appearance-none rounded-xl border border-gold/25 bg-white py-2.5 pl-3.5 pr-10 text-base text-espresso-deep transition focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8] dark:focus:border-gold sm:text-sm"
                   >
                     {CAKE_FLAVORS.map((f) => (
                       <option key={f} value={f}>
@@ -199,7 +199,7 @@ export function CustomizeCakeSection({
               </div>
 
               <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                   {t.step3}
                 </span>
                 <div className="mt-2 grid grid-cols-2 gap-2.5">
@@ -214,7 +214,7 @@ export function CustomizeCakeSection({
                       className={`min-h-[42px] rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                         isEggless === opt.value
                           ? "border-maroon bg-maroon text-cream shadow-sm dark:border-gold dark:bg-gold dark:text-espresso-deep"
-                          : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6]/80"
+                          : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8]/80"
                       }`}
                     >
                       {opt.label}
@@ -227,7 +227,7 @@ export function CustomizeCakeSection({
             {/* 4. Weight Pills (Kg or Pound) */}
             <div className="border-t border-gold/20 pt-6 dark:border-gold/10">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                   {t.step4}
                 </span>
                 <div
@@ -241,7 +241,7 @@ export function CustomizeCakeSection({
                     className={`rounded-full px-3 py-1 transition focus:outline-none ${
                       weightUnit === "kg"
                         ? "bg-maroon text-cream dark:bg-gold dark:text-espresso-deep"
-                        : "text-espresso-deep/75 hover:text-maroon dark:text-[#F6EFE6]/75"
+                        : "text-espresso-deep/75 hover:text-maroon dark:text-[#F9E9D8]/75"
                     }`}
                   >
                     {lang === "hi" ? "किलो (Kg)" : "Kg"}
@@ -255,7 +255,7 @@ export function CustomizeCakeSection({
                     className={`rounded-full px-3 py-1 transition focus:outline-none ${
                       weightUnit === "pound"
                         ? "bg-maroon text-cream dark:bg-gold dark:text-espresso-deep"
-                        : "text-espresso-deep/75 hover:text-maroon dark:text-[#F6EFE6]/75"
+                        : "text-espresso-deep/75 hover:text-maroon dark:text-[#F9E9D8]/75"
                     }`}
                   >
                     {lang === "hi" ? "पाउंड (Pound)" : "Pound"}
@@ -273,7 +273,7 @@ export function CustomizeCakeSection({
                         className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-maroon/40 dark:focus-visible:ring-gold/50 ${
                           weightKg === w
                             ? "border-maroon bg-maroon text-cream shadow-sm dark:border-gold dark:bg-gold dark:text-espresso-deep"
-                            : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6]/80"
+                            : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8]/80"
                         }`}
                       >
                         {w} kg
@@ -289,7 +289,7 @@ export function CustomizeCakeSection({
                           className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-maroon/40 dark:focus-visible:ring-gold/50 ${
                             weightKg === mappedKg
                               ? "border-maroon bg-maroon text-cream shadow-sm dark:border-gold dark:bg-gold dark:text-espresso-deep"
-                              : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6]/80"
+                              : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8]/80"
                           }`}
                         >
                           {lbs} {lang === "hi" ? "पाउंड" : "Pound"}
@@ -302,7 +302,7 @@ export function CustomizeCakeSection({
             {/* 5. Shape & Frosting */}
             <div className="grid gap-5 border-t border-gold/20 pt-6 dark:border-gold/10 sm:grid-cols-2">
               <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                   {t.step5}
                 </span>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -314,7 +314,7 @@ export function CustomizeCakeSection({
                       className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                         shapeIndex === idx
                           ? "border-maroon bg-maroon text-cream shadow-sm dark:border-gold dark:bg-gold dark:text-espresso-deep"
-                          : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6]/80"
+                          : "border-gold/25 bg-white text-espresso-deep/80 hover:border-gold/60 dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8]/80"
                       }`}
                     >
                       {s}
@@ -326,7 +326,7 @@ export function CustomizeCakeSection({
               <div>
                 <label
                   htmlFor="custom-frosting"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65"
                 >
                   {t.step6}
                 </label>
@@ -335,7 +335,7 @@ export function CustomizeCakeSection({
                     id="custom-frosting"
                     value={frostingIndex}
                     onChange={(e) => setFrostingIndex(Number(e.target.value))}
-                    className="w-full appearance-none rounded-xl border border-gold/25 bg-white py-2.5 pl-3.5 pr-10 text-base text-espresso-deep transition focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6] dark:focus:border-gold sm:text-sm"
+                    className="w-full appearance-none rounded-xl border border-gold/25 bg-white py-2.5 pl-3.5 pr-10 text-base text-espresso-deep transition focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8] dark:focus:border-gold sm:text-sm"
                   >
                     {t.frostings.map((f, idx) => (
                       <option key={f} value={idx}>
@@ -356,7 +356,7 @@ export function CustomizeCakeSection({
               <div>
                 <label
                   htmlFor="custom-inscription"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65"
                 >
                   {t.messageLabel}
                 </label>
@@ -366,14 +366,14 @@ export function CustomizeCakeSection({
                   value={inscription}
                   onChange={(e) => setInscription(e.target.value)}
                   placeholder={t.messagePlaceholder}
-                  className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-3.5 py-2.5 text-base text-espresso-deep placeholder:text-espresso-deep/40 focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6] dark:placeholder:text-[#F6EFE6]/35 dark:focus:border-gold sm:text-sm"
+                  className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-3.5 py-2.5 text-base text-espresso-deep placeholder:text-espresso-deep/40 focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8] dark:placeholder:text-[#F9E9D8]/35 dark:focus:border-gold sm:text-sm"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="custom-theme-notes"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65"
                 >
                   {t.notesLabel}
                 </label>
@@ -383,7 +383,7 @@ export function CustomizeCakeSection({
                   value={themeNotes}
                   onChange={(e) => setThemeNotes(e.target.value)}
                   placeholder={t.notesPlaceholder}
-                  className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-3.5 py-2.5 text-base text-espresso-deep placeholder:text-espresso-deep/40 focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F6EFE6] dark:placeholder:text-[#F6EFE6]/35 dark:focus:border-gold sm:text-sm"
+                  className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-3.5 py-2.5 text-base text-espresso-deep placeholder:text-espresso-deep/40 focus:border-maroon focus:outline-none dark:border-gold/20 dark:bg-[#080607] dark:text-[#F9E9D8] dark:placeholder:text-[#F9E9D8]/35 dark:focus:border-gold sm:text-sm"
                 />
               </div>
             </div>
@@ -391,7 +391,7 @@ export function CustomizeCakeSection({
 
           {/* Right: Serene Champagne Summary Card */}
           <div className="min-w-0 lg:col-span-4">
-            <div className="sticky top-24 rounded-3xl border border-[#E6D5DA] bg-gradient-to-b from-[#FCF7F8] to-[#F4E8EC] p-6 text-espresso-deep shadow-warm dark:border-gold/25 dark:from-[#1A1116] dark:to-[#0E0A0D] dark:text-[#F7F1F3] sm:p-7">
+            <div className="sticky top-24 rounded-3xl border border-[#EFE1D5] bg-gradient-to-b from-[#FFF8F2] to-[#F9E9D8] p-6 text-espresso-deep shadow-warm dark:border-gold/25 dark:from-[#1A130D] dark:to-[#0D0A08] dark:text-[#F7F1F3] sm:p-7">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta dark:text-gold">
                   {t.summaryEyebrow}
@@ -401,7 +401,7 @@ export function CustomizeCakeSection({
                 </h3>
               </div>
 
-              <ul className="mt-5 space-y-2.5 border-y border-gold/25 py-4 text-sm text-espresso-deep/85 dark:border-gold/15 dark:text-[#F6EFE6]/85">
+              <ul className="mt-5 space-y-2.5 border-y border-gold/25 py-4 text-sm text-espresso-deep/85 dark:border-gold/15 dark:text-[#F9E9D8]/85">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-maroon dark:text-gold" />
                   <span>{flavor}</span>
@@ -429,13 +429,13 @@ export function CustomizeCakeSection({
               </ul>
 
               <div className="mt-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F9E9D8]/65">
                   {t.estimatedPrice}
                 </p>
                 <p className="mt-1 font-serif text-4xl font-semibold text-maroon dark:text-gold-light">
                   ₹{estimatedTotal}
                 </p>
-                <p className="mt-1 text-xs text-espresso-deep/70 dark:text-[#F6EFE6]/70">
+                <p className="mt-1 text-xs text-espresso-deep/70 dark:text-[#F9E9D8]/70">
                   {t.depositNotePrefix} (₹{Math.round(estimatedTotal * 0.5)}){" "}
                   {t.depositNoteSuffix}
                 </p>
