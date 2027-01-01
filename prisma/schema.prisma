@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  BAKING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentType {
+  DEPOSIT
+  FULL
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  orders    Order[]
+
+  @@index([email])
+  @@index([phone])
+  @@map("customers")
+}
+
+model Category {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  slug         String   @unique
+  description  String?
+  imageUrl     String?  @map("image_url")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  cakes        Cake[]
+
+  @@map("categories")
+}
+
+model Cake {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  description        String?
+  price              Int
+  imageUrl           String   @map("image_url")
+  categoryId         String   @map("category_id")
+  category           Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  isEgglessAvailable Boolean  @default(true) @map("is_eggless_available")
+  isAvailable        Boolean  @default(true) @map("is_available")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  orders             Order[]
+
+  @@index([categoryId])
+  @@map("cakes")
+}
+
+model Order {
+  id                String        @id @default(cuid())
+  customerId        String        @map("customer_id")
+  customer          Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  cakeId            String        @map("cake_id")
+  cake              Cake          @relation(fields: [cakeId], references: [id], onDelete: Restrict)
+  preorderDate      DateTime      @map("preorder_date")
+  deliveryAddress   String        @map("delivery_address")
+  deliveryArea      String?       @map("delivery_area")
+  flavor            String        @default("Belgian Chocolate Truffle")
+  weightKg          Float         @default(1) @map("weight_kg")
+  isEggless         Boolean       @default(true) @map("is_eggless")
+  customMessage     String?       @map("custom_message")
+  paymentType       PaymentType   @default(DEPOSIT) @map("payment_type")
+  totalAmount       Int           @map("total_amount")
+  amountPaid        Int           @default(0) @map("amount_paid")
+  razorpayOrderId   String?       @unique @map("razorpay_order_id")
+  razorpayPaymentId String?       @map("razorpay_payment_id")
+  paymentStatus     PaymentStatus @default(PENDING) @map("payment_status")
+  status            OrderStatus   @default(PENDING)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@index([customerId])
+  @@index([cakeId])
+  @@index([status])
+  @@index([preorderDate])
+  @@map("orders")
+}
