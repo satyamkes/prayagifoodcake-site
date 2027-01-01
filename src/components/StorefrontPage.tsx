@@ -18,6 +18,7 @@ import { WhySangamStack } from "@/components/WhySangamStack";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { HeroCakeShowcase, type HeroCakeSlide } from "@/components/HeroCakeShowcase";
 import { TypewriterHeadline } from "@/components/TypewriterHeadline";
+import { CakeCursorEffect } from "@/components/CakeCursorEffect";
 import { CakeGalleryAndPreorder } from "@/components/CakeGallery";
 import type { CakeItem } from "@/components/PreorderModal";
 import {
@@ -61,6 +62,7 @@ export function StorefrontPage({
 
   return (
     <div className="min-h-screen bg-[#FAF6F0] pb-8 text-espresso-deep dark:bg-[#050406] dark:text-[#F6EFE6] sm:pb-12">
+      <CakeCursorEffect />
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl space-y-5 px-2.5 pt-3.5 sm:space-y-8 sm:px-6 sm:pt-6">
@@ -160,11 +162,17 @@ export function StorefrontPage({
                 </div>
 
                 <div className="min-w-0 lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-terracotta dark:text-gold">
-                    <ChefHat className="h-4 w-4" />
+                  <div className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+                    <ChefHat className="h-4 w-4 text-maroon dark:text-gold" />
                     {t.chef.eyebrow}
                   </div>
-                  <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-maroon dark:text-gold-light sm:text-4xl">
+                  <h2
+                    className={`mt-3 leading-tight text-maroon dark:text-gold-light ${
+                      lang === "en"
+                        ? "font-script text-4xl font-normal tracking-wide sm:text-5xl lg:text-[3.35rem]"
+                        : "font-serif text-3xl font-semibold sm:text-4xl"
+                    }`}
+                  >
                     {t.chef.name}
                   </h2>
                   <p className="mt-5 text-base leading-relaxed text-espresso-deep/85 dark:text-[#F4E8D8]/85">
@@ -188,7 +196,7 @@ export function StorefrontPage({
 
                   {/* Chef's YouTube & Instagram */}
                   <div className="mt-8 rounded-2xl border border-gold/30 bg-[#FDF9F3] p-5 dark:border-gold/15 dark:bg-[#120E11]">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta dark:text-gold">
+                    <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-terracotta dark:text-gold sm:text-sm">
                       {t.chef.kitchenLabel}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-espresso-deep/85 dark:text-[#F4E8D8]/85">
@@ -240,10 +248,11 @@ export function StorefrontPage({
           <div>
             <RevealOnScroll>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta dark:text-gold">
+                <p className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-maroon dark:bg-gold" />
                   {t.steps.eyebrow}
                 </p>
-                <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-maroon dark:text-gold-light sm:text-5xl">
+                <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
                   {t.steps.title}
                 </h2>
               </div>

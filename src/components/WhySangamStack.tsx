@@ -1,36 +1,69 @@
 "use client";
 
-import { Award, Palette, IndianRupee, Clock } from "lucide-react";
+import { Award, Palette, IndianRupee, Clock, Check } from "lucide-react";
 import { COPY, useLanguage } from "@/lib/i18n";
 
 const CARD_STYLES = [
   {
+    frameClass: "bg-gold/25 dark:bg-gold/20",
+    beamClass: "revolving-light-beam",
     bgClass:
-      "bg-[#FDF9F3] border-gold/35 text-espresso-deep dark:bg-[#110D10] dark:border-gold/20 dark:text-[#F6EFE6]",
-    accentClass: "text-terracotta dark:text-gold-light",
-    badgeClass: "bg-maroon/10 text-maroon dark:bg-gold/15 dark:text-gold-light",
+      "bg-white text-espresso-deep dark:bg-[#0F0B0D] dark:text-[#F6EFE6]",
+    eyebrowClass: "text-maroon dark:text-gold-light",
+    numberClass: "text-terracotta dark:text-gold",
+    titleClass: "text-maroon dark:text-gold-light",
+    bodyClass: "text-espresso-deep/80 dark:text-[#F6EFE6]/80",
+    boxClass: "bg-[#FAF5ED] dark:bg-[#161114]",
+    boxFrameClass: "bg-gold/25 dark:bg-gold/20",
+    checkClass:
+      "bg-maroon/10 text-maroon dark:bg-gold/20 dark:text-gold-light",
+    highlightTextClass: "text-espresso-deep/90 dark:text-[#F6EFE6]/90",
     icon: Award,
   },
   {
+    frameClass: "bg-gold/30 dark:bg-gold/20",
+    beamClass: "revolving-light-beam",
     bgClass:
-      "bg-[#F9F1E4] border-gold/40 text-espresso-deep dark:bg-[#171115] dark:border-gold/25 dark:text-[#F6EFE6]",
-    accentClass: "text-maroon dark:text-gold-light",
-    badgeClass:
-      "bg-terracotta/15 text-terracotta dark:bg-terracotta/30 dark:text-gold-light",
+      "bg-[#FDF8F0] text-espresso-deep dark:bg-[#140F12] dark:text-[#F6EFE6]",
+    eyebrowClass: "text-terracotta dark:text-gold-light",
+    numberClass: "text-maroon dark:text-gold",
+    titleClass: "text-maroon dark:text-gold-light",
+    bodyClass: "text-espresso-deep/80 dark:text-[#F6EFE6]/80",
+    boxClass: "bg-[#F6ECE0] dark:bg-[#1A1418]",
+    boxFrameClass: "bg-gold/30 dark:bg-gold/20",
+    checkClass:
+      "bg-terracotta/15 text-terracotta dark:bg-gold/20 dark:text-gold-light",
+    highlightTextClass: "text-espresso-deep/90 dark:text-[#F6EFE6]/90",
     icon: Palette,
   },
   {
+    frameClass: "bg-maroon/40 dark:bg-gold/25",
+    beamClass: "revolving-light-beam-glow",
     bgClass:
-      "bg-maroon text-cream border-gold/40 dark:bg-[#2B0B14] dark:border-gold/30",
-    accentClass: "text-gold-light",
-    badgeClass: "bg-cream/15 text-gold-light",
+      "bg-maroon text-cream dark:bg-[#2A0913] dark:text-[#F6EFE6]",
+    eyebrowClass: "text-gold-light",
+    numberClass: "text-cream/75",
+    titleClass: "text-white dark:text-gold-light",
+    bodyClass: "text-cream/85",
+    boxClass: "bg-[#4A1422] dark:bg-[#21070F]",
+    boxFrameClass: "bg-maroon/40 dark:bg-gold/25",
+    checkClass: "bg-gold/25 text-gold-light",
+    highlightTextClass: "text-cream/95",
     icon: IndianRupee,
   },
   {
+    frameClass: "bg-espresso/40 dark:bg-gold/25",
+    beamClass: "revolving-light-beam-glow",
     bgClass:
-      "bg-espresso-deep text-cream border-gold/45 dark:bg-[#050406] dark:border-gold/35",
-    accentClass: "text-gold",
-    badgeClass: "bg-gold/20 text-gold-light",
+      "bg-espresso-deep text-cream dark:bg-[#080607] dark:text-[#F6EFE6]",
+    eyebrowClass: "text-gold-light",
+    numberClass: "text-cream/75",
+    titleClass: "text-white dark:text-gold-light",
+    bodyClass: "text-cream/85",
+    boxClass: "bg-[#221518] dark:bg-[#110D0F]",
+    boxFrameClass: "bg-espresso/40 dark:bg-gold/25",
+    checkClass: "bg-gold/25 text-gold-light",
+    highlightTextClass: "text-cream/95",
     icon: Clock,
   },
 ];
@@ -46,19 +79,20 @@ export function WhySangamStack() {
     >
       <div>
         <div className="mb-8 max-w-2xl sm:mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta dark:text-gold">
+          <p className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-maroon dark:bg-gold" />
             {t.eyebrow}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-maroon dark:text-gold-light sm:text-5xl">
+          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
             {t.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-espresso-deep/80 dark:text-[#F4E8D8]/80">
+          <p className="mt-4 text-base leading-relaxed text-espresso-deep/80 dark:text-[#F6EFE6]/80">
             {t.subtitle}
           </p>
         </div>
 
-        {/* Sticky stacking deck of cards (pure CSS position: sticky) */}
-        <div className="relative space-y-6 pb-4 sm:space-y-8 sm:pb-8">
+        {/* Sticky stacking deck of cards with visible 360° revolving light border */}
+        <div className="relative space-y-5 pb-4 sm:space-y-7 sm:pb-6">
           {t.cards.map((card, index) => {
             const style = CARD_STYLES[index];
             const Icon = style.icon;
@@ -74,45 +108,75 @@ export function WhySangamStack() {
                     zIndex: 10 + index,
                   } as React.CSSProperties
                 }
-                className={`sticky top-[var(--mobile-top)] rounded-2xl border p-5 shadow-card transition-shadow sm:top-[var(--desktop-top)] sm:rounded-3xl sm:p-10 md:p-12 ${style.bgClass}`}
+                className={`sticky top-[var(--mobile-top)] overflow-hidden rounded-2xl p-[2.5px] shadow-warm sm:top-[var(--desktop-top)] sm:rounded-3xl ${style.frameClass}`}
               >
-                <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center md:gap-8">
-                  <div className="max-w-xl">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider sm:px-3.5 sm:text-xs ${style.badgeClass}`}
+                {/* 360-degree revolving light border */}
+                <div
+                  aria-hidden="true"
+                  style={{ animationDelay: `${index * -1.2}s` }}
+                  className={`${style.beamClass} pointer-events-none`}
+                />
+
+                <div
+                  className={`relative z-10 rounded-[calc(1rem-2.5px)] p-5 sm:rounded-[calc(1.5rem-2.5px)] sm:p-9 md:p-10 ${style.bgClass}`}
+                >
+                  <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center md:gap-10">
+                    <div className="max-w-xl">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] ${style.eyebrowClass}`}
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                          {card.tag}
+                        </span>
+                        <span
+                          className={`font-serif text-sm font-semibold ${style.numberClass}`}
+                        >
+                          {card.number} / 04
+                        </span>
+                      </div>
+
+                      <h3
+                        className={`mt-3 font-serif text-xl font-semibold leading-snug sm:mt-4 sm:text-3xl lg:text-4xl ${style.titleClass}`}
                       >
-                        <Icon className="h-3.5 w-3.5" />
-                        {card.tag}
-                      </span>
-                      <span
-                        className={`font-serif text-sm font-medium ${style.accentClass}`}
+                        {card.title}
+                      </h3>
+
+                      <p
+                        className={`mt-2.5 text-sm leading-relaxed sm:mt-3.5 sm:text-base ${style.bodyClass}`}
                       >
-                        {card.number} / 04
-                      </span>
+                        {card.body}
+                      </p>
                     </div>
 
-                    <h3 className="mt-3.5 font-serif text-xl font-semibold leading-snug sm:mt-5 sm:text-4xl">
-                      {card.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-sm leading-relaxed opacity-85 sm:mt-4 sm:text-base">
-                      {card.body}
-                    </p>
-                  </div>
-
-                  <div className="shrink-0 md:w-72">
-                    <ul className="space-y-2 rounded-2xl border border-current/15 bg-black/5 p-4 text-xs sm:space-y-3 sm:p-5 sm:text-sm">
-                      {card.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold"
-                          />
-                          <span className="opacity-90">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div
+                      className={`relative shrink-0 overflow-hidden rounded-2xl p-[2px] md:w-80 ${style.boxFrameClass}`}
+                    >
+                      <div
+                        aria-hidden="true"
+                        style={{ animationDelay: `${index * -1.2}s` }}
+                        className={`${style.beamClass} pointer-events-none`}
+                      />
+                      <ul
+                        className={`relative z-10 space-y-2.5 rounded-[calc(1rem-2px)] p-4 text-xs sm:space-y-3 sm:p-5 sm:text-sm ${style.boxClass}`}
+                      >
+                        {card.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${style.checkClass}`}
+                            >
+                              <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                            </span>
+                            <span
+                              className={`font-medium ${style.highlightTextClass}`}
+                            >
+                              {item}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>

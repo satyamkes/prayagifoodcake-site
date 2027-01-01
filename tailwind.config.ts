@@ -37,6 +37,8 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-playfair)", "Georgia", "serif"],
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        script: ["var(--font-script)", "Brush Script MT", "cursive"],
+        heading: ["var(--font-heading)", "var(--font-poppins)", "sans-serif"],
       },
       boxShadow: {
         warm: "0 16px 40px -12px rgba(58, 18, 8, 0.12)",

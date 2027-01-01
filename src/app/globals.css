@@ -36,12 +36,14 @@ html.dark body {
   color: #f6efe6;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: var(--font-playfair), Georgia, serif;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
 }
 
 /* Subtle reveal animation for sections */
@@ -68,5 +70,77 @@ h4,
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .revolving-light-beam {
+    animation: none !important;
+  }
+}
+
+@keyframes borderSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.revolving-light-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(197, 157, 95, 0.25) 15deg,
+    #c59d5f 45deg,
+    #5c1a2b 75deg,
+    #c59d5f 105deg,
+    transparent 145deg,
+    transparent 360deg
+  );
+  animation: borderSpin 4.8s linear infinite;
+}
+
+.revolving-light-beam-glow,
+html.dark .revolving-light-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(217, 185, 130, 0.2) 15deg,
+    #f6d99c 50deg,
+    #c59d5f 85deg,
+    rgba(217, 185, 130, 0.25) 115deg,
+    transparent 150deg,
+    transparent 360deg
+  );
+  animation: borderSpin 4.8s linear infinite;
+}
+
+/* Sleek editorial arrow cursor for desktop fine-pointer devices */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%235C1A2B' stroke='%23FFFDF9' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23C59D5F' opacity='0.85'/%3E%3C/svg%3E") 3 2, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  label[for] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%23C59D5F' stroke='%235C1A2B' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23FFFDF9' opacity='0.9'/%3E%3C/svg%3E") 3 2, pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
   }
 }
