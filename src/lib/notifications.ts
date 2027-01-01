@@ -41,15 +41,15 @@ export async function sendOrderConfirmationEmail(
   });
 
   const html = `
-    <div style="font-family: Georgia, serif; background:#FBF3E7; color:#2B1B1F; padding:32px;">
-      <div style="max-width:560px; margin:0 auto; background:#FFF9F0; border:1px solid #C59D5F; border-radius:12px; padding:28px;">
-        <p style="text-transform:uppercase; letter-spacing:2px; font-size:12px; color:#8A3A1B; margin:0 0 8px;">PrayagiFood Cakes · Prayagraj</p>
-        <h1 style="color:#5C1A2B; margin:0 0 16px; font-size:24px;">Your Cake Preorder is Received</h1>
+    <div style="font-family: Georgia, serif; background:#F7F2F4; color:#261A1F; padding:32px;">
+      <div style="max-width:560px; margin:0 auto; background:#FFFFFF; border:1px solid #C9A26B; border-radius:12px; padding:28px;">
+        <p style="text-transform:uppercase; letter-spacing:2px; font-size:12px; color:#A85068; margin:0 0 8px;">PrayagiFood Cakes · Prayagraj</p>
+        <h1 style="color:#6B213A; margin:0 0 16px; font-size:24px;">Your Cake Preorder is Received</h1>
         <p style="font-family: sans-serif; font-size:14px; line-height:1.6;">
           Namaste ${payload.customerName},<br/>
           Thank you for choosing <strong>PrayagiFood Cakes</strong>. Chef Pushkar Kumar Kesarwani and our kitchen team have received your preorder details.
         </p>
-        <div style="background:#FBF3E7; border-radius:8px; padding:16px; margin:20px 0; font-family: sans-serif; font-size:14px;">
+        <div style="background:#FCF8F9; border-radius:8px; padding:16px; margin:20px 0; font-family: sans-serif; font-size:14px;">
           <p style="margin:4px 0;"><strong>Order ID:</strong> ${payload.orderId}</p>
           <p style="margin:4px 0;"><strong>Cake:</strong> ${payload.cakeName} (${payload.weightKg} kg, ${payload.isEggless ? "Eggless" : "Classic"})</p>
           <p style="margin:4px 0;"><strong>Flavor:</strong> ${payload.flavor}</p>
@@ -57,7 +57,7 @@ export async function sendOrderConfirmationEmail(
           <p style="margin:4px 0;"><strong>Delivery Address:</strong> ${payload.deliveryArea ? `${payload.deliveryArea}, ` : ""}${payload.deliveryAddress}</p>
           <p style="margin:4px 0;"><strong>Total:</strong> ₹${payload.totalAmount} · <strong>Paid:</strong> ₹${payload.amountPaid} (${payload.paymentStatus})</p>
         </div>
-        <p style="font-family: sans-serif; font-size:13px; color:#5C1A2B; margin:0;">
+        <p style="font-family: sans-serif; font-size:13px; color:#6B213A; margin:0;">
           Prayagraj · Baked fresh, delivered with care.
         </p>
       </div>

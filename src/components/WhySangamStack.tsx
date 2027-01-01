@@ -1,6 +1,7 @@
 "use client";
 
 import { Award, Palette, IndianRupee, Clock, Check } from "lucide-react";
+import { AccentUnderline } from "./AccentUnderline";
 import { COPY, useLanguage } from "@/lib/i18n";
 
 const CARD_STYLES = [
@@ -8,44 +9,44 @@ const CARD_STYLES = [
     frameClass: "bg-gold/25 dark:bg-gold/20",
     beamClass: "revolving-light-beam",
     bgClass:
-      "bg-white text-espresso-deep dark:bg-[#0F0B0D] dark:text-[#F6EFE6]",
+      "bg-white text-espresso-deep dark:bg-[#100C0F] dark:text-[#F7F1F3]",
     eyebrowClass: "text-maroon dark:text-gold-light",
     numberClass: "text-terracotta dark:text-gold",
     titleClass: "text-maroon dark:text-gold-light",
-    bodyClass: "text-espresso-deep/80 dark:text-[#F6EFE6]/80",
-    boxClass: "bg-[#FAF5ED] dark:bg-[#161114]",
-    boxFrameClass: "bg-gold/25 dark:bg-gold/20",
+    bodyClass: "text-espresso-deep/80 dark:text-[#F7F1F3]/80",
+    boxClass: "bg-[#FCF7F8] dark:bg-[#171216]",
+    boxFrameClass: "bg-[#E6D5DA] dark:bg-gold/20",
     checkClass:
       "bg-maroon/10 text-maroon dark:bg-gold/20 dark:text-gold-light",
-    highlightTextClass: "text-espresso-deep/90 dark:text-[#F6EFE6]/90",
+    highlightTextClass: "text-espresso-deep/90 dark:text-[#F7F1F3]/90",
     icon: Award,
   },
   {
-    frameClass: "bg-gold/30 dark:bg-gold/20",
+    frameClass: "bg-[#E3D3D8] dark:bg-gold/20",
     beamClass: "revolving-light-beam",
     bgClass:
-      "bg-[#FDF8F0] text-espresso-deep dark:bg-[#140F12] dark:text-[#F6EFE6]",
+      "bg-[#FCF6F7] text-espresso-deep dark:bg-[#150F13] dark:text-[#F7F1F3]",
     eyebrowClass: "text-terracotta dark:text-gold-light",
     numberClass: "text-maroon dark:text-gold",
     titleClass: "text-maroon dark:text-gold-light",
-    bodyClass: "text-espresso-deep/80 dark:text-[#F6EFE6]/80",
-    boxClass: "bg-[#F6ECE0] dark:bg-[#1A1418]",
-    boxFrameClass: "bg-gold/30 dark:bg-gold/20",
+    bodyClass: "text-espresso-deep/80 dark:text-[#F7F1F3]/80",
+    boxClass: "bg-[#F6ECEF] dark:bg-[#1C1519]",
+    boxFrameClass: "bg-[#DECBD1] dark:bg-gold/20",
     checkClass:
       "bg-terracotta/15 text-terracotta dark:bg-gold/20 dark:text-gold-light",
-    highlightTextClass: "text-espresso-deep/90 dark:text-[#F6EFE6]/90",
+    highlightTextClass: "text-espresso-deep/90 dark:text-[#F7F1F3]/90",
     icon: Palette,
   },
   {
     frameClass: "bg-maroon/40 dark:bg-gold/25",
     beamClass: "revolving-light-beam-glow",
     bgClass:
-      "bg-maroon text-cream dark:bg-[#2A0913] dark:text-[#F6EFE6]",
+      "bg-maroon text-cream dark:bg-[#240B14] dark:text-[#F7F1F3]",
     eyebrowClass: "text-gold-light",
     numberClass: "text-cream/75",
     titleClass: "text-white dark:text-gold-light",
     bodyClass: "text-cream/85",
-    boxClass: "bg-[#4A1422] dark:bg-[#21070F]",
+    boxClass: "bg-[#55192E] dark:bg-[#1B070E]",
     boxFrameClass: "bg-maroon/40 dark:bg-gold/25",
     checkClass: "bg-gold/25 text-gold-light",
     highlightTextClass: "text-cream/95",
@@ -55,12 +56,12 @@ const CARD_STYLES = [
     frameClass: "bg-espresso/40 dark:bg-gold/25",
     beamClass: "revolving-light-beam-glow",
     bgClass:
-      "bg-espresso-deep text-cream dark:bg-[#080607] dark:text-[#F6EFE6]",
+      "bg-[#21151A] text-cream dark:bg-[#080608] dark:text-[#F7F1F3]",
     eyebrowClass: "text-gold-light",
     numberClass: "text-cream/75",
     titleClass: "text-white dark:text-gold-light",
     bodyClass: "text-cream/85",
-    boxClass: "bg-[#221518] dark:bg-[#110D0F]",
+    boxClass: "bg-[#1A1014] dark:bg-[#100C0F]",
     boxFrameClass: "bg-espresso/40 dark:bg-gold/25",
     checkClass: "bg-gold/25 text-gold-light",
     highlightTextClass: "text-cream/95",
@@ -75,14 +76,16 @@ export function WhySangamStack() {
   return (
     <section
       id="why-sangam"
-      className="relative rounded-2xl border border-gold/30 bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0C090B] sm:rounded-3xl sm:p-10 lg:p-12"
+      className="relative rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
     >
       <div>
         <div className="mb-8 max-w-2xl sm:mb-12">
-          <p className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-maroon dark:bg-gold" />
-            {t.eyebrow}
-          </p>
+          <div className="inline-block">
+            <p className="font-heading text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+              {t.eyebrow}
+            </p>
+            <AccentUnderline className="w-full max-w-[160px]" />
+          </div>
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
             {t.title}
           </h2>

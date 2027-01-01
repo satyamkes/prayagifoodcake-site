@@ -85,8 +85,8 @@ export function CakeCursorEffect() {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
-      const strokeColor = isDark ? "217, 185, 130" : "92, 26, 43"; // gold in dark, maroon in light
-      const accentColor = "197, 157, 95"; // warm gold
+      const strokeColor = isDark ? "226, 199, 153" : "107, 33, 58"; // champagne gold in dark, velvet berry in light
+      const accentColor = "201, 162, 107"; // champagne gold
 
       // Smooth trailing halo for desktop mouse pointer
       if (ringAlpha > 0.01 && ringX >= 0) {

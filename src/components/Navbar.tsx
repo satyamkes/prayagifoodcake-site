@@ -35,27 +35,27 @@ export function Navbar() {
       <div
         className={`w-full rounded-2xl border transition-all duration-300 sm:rounded-3xl ${
           scrolled
-            ? "border-gold/35 bg-white/95 shadow-card backdrop-blur-md dark:border-gold/20 dark:bg-[#0C090B]/95"
-            : "border-gold/25 bg-white/90 shadow-warm backdrop-blur-sm dark:border-gold/15 dark:bg-[#0C090B]/90"
+            ? "border-[#E6D9DD] bg-white/95 shadow-card backdrop-blur-md dark:border-gold/20 dark:bg-[#0F0B0E]/95"
+            : "border-[#EAE0E3] bg-white/92 shadow-warm backdrop-blur-sm dark:border-gold/15 dark:bg-[#0F0B0E]/92"
         }`}
       >
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-7 sm:py-3">
           <a
             href="#"
             aria-label={t.brand}
-            className="group flex min-w-0 shrink items-center focus:outline-none dark:rounded-xl dark:bg-cream/95 dark:px-2 dark:py-1 sm:dark:px-3 sm:dark:py-1.5"
+            className="group flex shrink-0 items-center focus:outline-none dark:rounded-xl dark:bg-cream/95 dark:px-2 dark:py-1 sm:dark:px-3 sm:dark:py-1.5"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/brand/logo-wordmark.png"
               alt={t.brand}
-              className="h-8 w-auto max-w-[145px] object-contain object-left sm:h-12 sm:max-w-none md:h-14"
+              className="h-8 w-auto max-w-[145px] object-contain object-left sm:h-10 sm:max-w-none lg:h-12 xl:h-14"
             />
           </a>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-5 md:flex lg:gap-6"
+          className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           {navLinks.map((link) => (
             <a
@@ -76,7 +76,7 @@ export function Navbar() {
           </a>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
           <LanguageToggle />
           <ThemeToggle />
           <button
@@ -92,7 +92,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-gold/20 px-4 pb-4 pt-3 dark:border-gold/15 md:hidden">
+        <div className="border-t border-gold/20 px-4 pb-4 pt-3 dark:border-gold/15 lg:hidden">
           <nav className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a

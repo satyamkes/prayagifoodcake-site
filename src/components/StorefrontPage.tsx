@@ -7,9 +7,6 @@ import {
   Youtube,
   CheckCircle2,
   ChefHat,
-  CalendarClock,
-  Palette,
-  Truck,
   MessageCircle,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -19,7 +16,10 @@ import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { HeroCakeShowcase, type HeroCakeSlide } from "@/components/HeroCakeShowcase";
 import { TypewriterHeadline } from "@/components/TypewriterHeadline";
 import { CakeCursorEffect } from "@/components/CakeCursorEffect";
+import { PageLoader } from "@/components/PageLoader";
 import { CakeGalleryAndPreorder } from "@/components/CakeGallery";
+import { PreorderStepCards } from "@/components/PreorderStepCards";
+import { AccentUnderline } from "@/components/AccentUnderline";
 import type { CakeItem } from "@/components/PreorderModal";
 import {
   CONTACT_PHONE_DISPLAY,
@@ -48,8 +48,6 @@ interface StorefrontPageProps {
   chefImageUrl: string;
 }
 
-const STEP_ICONS = [Palette, CalendarClock, Truck];
-
 export function StorefrontPage({
   categories,
   cakes,
@@ -61,19 +59,29 @@ export function StorefrontPage({
   const whatsappHref = getWhatsAppHref();
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-8 text-espresso-deep dark:bg-[#050406] dark:text-[#F6EFE6] sm:pb-12">
+    <div className="min-h-screen bg-[#F7F2F4] pb-8 text-espresso-deep dark:bg-[#070507] dark:text-[#F7F1F3] sm:pb-12">
+      <PageLoader />
       <CakeCursorEffect />
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl space-y-5 px-2.5 pt-3.5 sm:space-y-8 sm:px-6 sm:pt-6">
         {/* 2. HERO SECTION CONTAINER */}
-        <section className="relative overflow-hidden rounded-2xl border border-gold/30 bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0C090B] sm:rounded-3xl sm:p-10 lg:p-12">
+        <section className="relative overflow-hidden rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-7">
               <RevealOnScroll>
-                <p className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-[#FDF9F3] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta dark:border-gold/25 dark:bg-[#140F12] dark:text-gold-light sm:px-4 sm:text-xs sm:tracking-[0.2em]">
-                  {t.hero.badge}
-                </p>
+                <div className="inline-block">
+                  <p
+                    className={`leading-snug text-terracotta dark:text-gold-light ${
+                      lang === "en"
+                        ? "font-calligraphy text-[1.3rem] tracking-[0.015em] sm:text-[1.55rem]"
+                        : "font-serif text-lg font-medium tracking-wide sm:text-xl"
+                    }`}
+                  >
+                    {t.hero.badge}
+                  </p>
+                  <AccentUnderline className="w-40 sm:w-48" />
+                </div>
                 <h1 className="mt-5 font-serif text-3xl font-semibold leading-[1.18] text-maroon dark:text-gold-light sm:mt-6 sm:text-5xl lg:text-[3.4rem]">
                   <TypewriterHeadline phrases={t.hero.headlines} />
                 </h1>
@@ -96,7 +104,7 @@ export function StorefrontPage({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#1F6F4A]/40 bg-[#1F6F4A]/10 px-5 py-3.5 text-sm font-semibold text-[#1F6F4A] transition hover:bg-[#1F6F4A] hover:text-white dark:border-emerald-400/40 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#DEC8CE] bg-[#FCF4F6] px-5 py-3.5 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white dark:border-gold/30 dark:bg-[#191216] dark:text-gold-light dark:hover:bg-gold dark:hover:text-espresso-deep sm:w-auto"
                     >
                       <MessageCircle className="h-4 w-4" />
                       {t.hero.whatsapp}
@@ -149,7 +157,7 @@ export function StorefrontPage({
         {/* 4. MEET THE CHEF */}
         <section id="chef">
           <RevealOnScroll>
-            <div className="grid items-center gap-7 rounded-2xl border border-gold/30 bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0C090B] sm:gap-12 sm:rounded-3xl sm:p-10 lg:grid-cols-12 lg:p-12">
+            <div className="grid items-center gap-7 rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:gap-12 sm:rounded-3xl sm:p-10 lg:grid-cols-12 lg:p-12">
                 <div className="min-w-0 lg:col-span-5">
                   <ImagePlaceholder
                     imageUrl={chefImageUrl}
@@ -162,14 +170,17 @@ export function StorefrontPage({
                 </div>
 
                 <div className="min-w-0 lg:col-span-7">
-                  <div className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
-                    <ChefHat className="h-4 w-4 text-maroon dark:text-gold" />
-                    {t.chef.eyebrow}
+                  <div className="inline-block">
+                    <div className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+                      <ChefHat className="h-4 w-4 text-maroon dark:text-gold" />
+                      {t.chef.eyebrow}
+                    </div>
+                    <AccentUnderline className="w-full max-w-[140px]" />
                   </div>
                   <h2
-                    className={`mt-3 leading-tight text-maroon dark:text-gold-light ${
+                    className={`mt-3 leading-[1.18] text-maroon dark:text-gold-light ${
                       lang === "en"
-                        ? "font-script text-4xl font-normal tracking-wide sm:text-5xl lg:text-[3.35rem]"
+                        ? "font-calligraphy text-3xl font-normal tracking-[0.01em] sm:text-4xl lg:text-[3rem]"
                         : "font-serif text-3xl font-semibold sm:text-4xl"
                     }`}
                   >
@@ -195,7 +206,7 @@ export function StorefrontPage({
                   </div>
 
                   {/* Chef's YouTube & Instagram */}
-                  <div className="mt-8 rounded-2xl border border-gold/30 bg-[#FDF9F3] p-5 dark:border-gold/15 dark:bg-[#120E11]">
+                  <div className="mt-8 rounded-2xl border border-[#E8DCE0] bg-[#FCF8F9] p-5 dark:border-gold/15 dark:bg-[#151013]">
                     <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-terracotta dark:text-gold sm:text-sm">
                       {t.chef.kitchenLabel}
                     </p>
@@ -243,72 +254,53 @@ export function StorefrontPage({
         {/* 6. HOW TO PREORDER (3 Steps) */}
         <section
           id="how-to-order"
-          className="rounded-2xl border border-gold/30 bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0C090B] sm:rounded-3xl sm:p-10 lg:p-12"
+          className="rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
         >
           <div>
             <RevealOnScroll>
               <div className="max-w-2xl">
-                <p className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-maroon dark:bg-gold" />
-                  {t.steps.eyebrow}
-                </p>
+                <div className="inline-block">
+                  <p className="font-heading text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+                    {t.steps.eyebrow}
+                  </p>
+                  <AccentUnderline className="w-full max-w-[145px]" />
+                </div>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
                   {t.steps.title}
                 </h2>
               </div>
             </RevealOnScroll>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {t.steps.items.map((item, idx) => {
-                const Icon = STEP_ICONS[idx];
-                return (
-                  <RevealOnScroll key={item.step} delayMs={idx * 90}>
-                    <div className="flex h-full flex-col rounded-2xl border border-gold/30 bg-[#FDF9F3] p-6 shadow-sm dark:border-gold/15 dark:bg-[#120E11] sm:p-7">
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif text-3xl font-semibold text-gold-dark dark:text-gold">
-                          {item.step}
-                        </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-maroon/10 text-maroon dark:bg-gold/15 dark:text-gold-light">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                      </div>
-                      <h3 className="mt-6 font-serif text-2xl font-semibold text-maroon dark:text-gold-light">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-espresso-deep/80 dark:text-[#F4E8D8]/80">
-                        {item.description}
-                      </p>
-                    </div>
-                  </RevealOnScroll>
-                );
-              })}
-            </div>
+            <PreorderStepCards />
           </div>
         </section>
 
         {/* 7. DELIVERY & CONTACT */}
         <section
           id="contact"
-          className="rounded-2xl border border-gold/40 bg-maroon p-4 text-cream shadow-card dark:border-gold/20 dark:bg-[#230810] sm:rounded-3xl sm:p-10 lg:p-12"
+          className="rounded-2xl border border-[#E4D1D7] bg-gradient-to-br from-[#FCF5F7] via-[#F9EEF1] to-[#F6EFE6] p-4 text-espresso-deep shadow-card dark:border-gold/20 dark:from-[#160E12] dark:via-[#120C10] dark:to-[#0C090B] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-10 lg:p-12"
         >
           <div>
             <RevealOnScroll>
               <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                 <div className="min-w-0 lg:col-span-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-light">
-                    {t.contact.eyebrow}
-                  </p>
-                  <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
+                  <div className="inline-block">
+                    <p className="font-heading text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+                      {t.contact.eyebrow}
+                    </p>
+                    <AccentUnderline className="w-full max-w-[160px]" />
+                  </div>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-4xl">
                     {t.contact.title}
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-cream/85 sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-espresso-deep/80 dark:text-[#F7F1F3]/80 sm:text-base">
                     {t.contact.subtitle}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {t.contact.areas.map((area) => (
                       <span
                         key={area}
-                        className="rounded-full border border-gold/40 bg-cream/10 px-3.5 py-1.5 text-xs font-medium text-cream"
+                        className="rounded-full border border-[#E2CFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-maroon shadow-sm dark:border-gold/25 dark:bg-white/[0.06] dark:text-[#F7F1F3]"
                       >
                         {area}
                       </span>
@@ -317,7 +309,7 @@ export function StorefrontPage({
                 </div>
 
                 <div className="min-w-0 lg:col-span-6">
-                  <div className="rounded-2xl border border-gold/35 bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#0B080A] dark:text-[#F6EFE6] sm:rounded-3xl sm:p-9">
+                  <div className="rounded-2xl border border-[#E8DCE0] bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#0C090B] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-9">
                     <h3 className="font-serif text-2xl font-semibold text-maroon dark:text-gold-light">
                       {t.contact.cardTitle}
                     </h3>
@@ -341,7 +333,7 @@ export function StorefrontPage({
                                 href={whatsappHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-xs font-semibold text-[#1F6F4A] hover:underline dark:text-emerald-300"
+                                className="text-xs font-semibold text-terracotta hover:underline dark:text-gold-light"
                               >
                                 {t.contact.chatWhatsapp}
                               </a>
@@ -421,7 +413,7 @@ export function StorefrontPage({
                           href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F6F4A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#18583A]"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-white transition hover:bg-terracotta-light dark:bg-[#9C4422] dark:hover:bg-[#B2512B]"
                         >
                           <MessageCircle className="h-4 w-4" />
                           {t.hero.whatsapp}
@@ -438,7 +430,7 @@ export function StorefrontPage({
 
       {/* 8. FOOTER */}
       <footer className="mx-auto mt-5 w-full max-w-6xl px-2.5 sm:mt-8 sm:px-6">
-        <div className="flex flex-col gap-6 rounded-2xl border border-gold/30 bg-espresso-deep p-5 text-cream shadow-card dark:border-gold/15 dark:bg-[#030203] sm:rounded-3xl sm:p-10">
+        <div className="flex flex-col gap-6 rounded-2xl border border-gold/25 bg-[#1B1115] p-5 text-cream shadow-card dark:border-gold/15 dark:bg-[#050304] sm:rounded-3xl sm:p-10">
           <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
             <div className="flex flex-col items-center gap-3.5 sm:flex-row sm:text-left">
               {/* eslint-disable-next-line @next/next/no-img-element */}

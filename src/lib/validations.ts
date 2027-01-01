@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 export const PRAYAGRAJ_AREAS = [
+  "Khuldabad",
+  "Chowk",
+  "Mundera",
+  "Sulem Sarai",
+  "Kareli",
   "Civil Lines",
   "Allahabad University Area",
   "Katra",

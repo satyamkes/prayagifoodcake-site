@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import {
   Playfair_Display,
   Poppins,
-  Great_Vibes,
+  Dancing_Script,
   Outfit,
+  Courgette,
 } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -22,9 +23,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const dancingScript = Dancing_Script({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["500", "600", "700"],
   variable: "--font-script",
   display: "swap",
 });
@@ -33,6 +34,13 @@ const outfit = Outfit({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-heading",
+  display: "swap",
+});
+
+const courgette = Courgette({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-calligraphy",
   display: "swap",
 });
 
@@ -51,7 +59,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${playfair.variable} ${poppins.variable} ${greatVibes.variable} ${outfit.variable}`}
+      className={`${playfair.variable} ${poppins.variable} ${dancingScript.variable} ${outfit.variable} ${courgette.variable}`}
     >
       <head>
         <script
@@ -60,7 +68,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAF6F0] text-espresso-deep antialiased selection:bg-maroon selection:text-white dark:bg-[#050406] dark:text-[#F6EFE6] dark:selection:bg-gold dark:selection:text-espresso-deep">
+      <body className="min-h-screen bg-[#F7F2F4] text-espresso-deep antialiased selection:bg-maroon selection:text-white dark:bg-[#070507] dark:text-[#F7F1F3] dark:selection:bg-gold dark:selection:text-espresso-deep">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

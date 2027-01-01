@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { MessageCircle, CreditCard, Check, ChevronDown } from "lucide-react";
 import { CAKE_FLAVORS } from "@/lib/validations";
 import { getWhatsAppHref } from "@/lib/constants";
+import { AccentUnderline } from "./AccentUnderline";
 import type { CakeItem } from "./PreorderModal";
 import { COPY, useLanguage } from "@/lib/i18n";
 
@@ -104,17 +105,16 @@ export function CustomizeCakeSection({
   return (
     <section
       id="customize"
-      className="rounded-2xl border border-gold/25 bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0C090B] sm:rounded-3xl sm:p-10 lg:p-12"
+      className="rounded-2xl border border-[#EAE0E3] bg-white p-4 shadow-card dark:border-gold/15 dark:bg-[#0F0B0E] sm:rounded-3xl sm:p-10 lg:p-12"
     >
       <div>
         <div className="max-w-2xl">
-          <p className="font-heading inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-maroon dark:bg-gold"
-            />
-            {t.eyebrow}
-          </p>
+          <div className="inline-block">
+            <p className="font-heading text-xs font-bold uppercase tracking-[0.22em] text-terracotta dark:text-gold sm:text-sm">
+              {t.eyebrow}
+            </p>
+            <AccentUnderline className="w-full max-w-[160px]" />
+          </div>
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-maroon dark:text-gold-light sm:text-5xl">
             {t.title}
           </h2>
@@ -125,7 +125,7 @@ export function CustomizeCakeSection({
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
           {/* Left: Calm, Airy Customizer Controls */}
-          <div className="min-w-0 space-y-7 rounded-2xl border border-gold/25 bg-[#FCF8F2] p-5 dark:border-gold/15 dark:bg-[#110D10] sm:rounded-3xl sm:p-8 lg:col-span-8">
+          <div className="min-w-0 space-y-7 rounded-2xl border border-[#EAE0E3] bg-[#FCF8F9] p-5 dark:border-gold/15 dark:bg-[#151013] sm:rounded-3xl sm:p-8 lg:col-span-8">
             {/* 1. Occasion Style */}
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-deep/65 dark:text-[#F6EFE6]/65">
@@ -153,7 +153,7 @@ export function CustomizeCakeSection({
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             selected
                               ? "bg-maroon text-cream dark:bg-gold dark:text-espresso-deep"
-                              : "bg-[#F6EFE3] text-maroon dark:bg-white/10 dark:text-gold-light"
+                              : "bg-[#F5ECF0] text-maroon dark:bg-white/10 dark:text-gold-light"
                           }`}
                         >
                           ₹{item.pricePerKg}
@@ -391,24 +391,14 @@ export function CustomizeCakeSection({
 
           {/* Right: Serene Champagne Summary Card */}
           <div className="min-w-0 lg:col-span-4">
-            <div className="sticky top-24 rounded-3xl border border-gold/35 bg-gradient-to-b from-[#FCF7EE] to-[#F5EAD8] p-6 text-espresso-deep shadow-warm dark:border-gold/25 dark:from-[#171115] dark:to-[#0C090B] dark:text-[#F6EFE6] sm:p-7">
-              <div className="flex items-center gap-3.5">
-                {matchingCake?.imageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={matchingCake.imageUrl}
-                    alt={activeOccasion.label}
-                    className="h-14 w-14 shrink-0 rounded-2xl border border-gold/35 object-cover shadow-sm"
-                  />
-                )}
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta dark:text-gold">
-                    {t.summaryEyebrow}
-                  </p>
-                  <h3 className="mt-0.5 font-serif text-xl font-semibold text-maroon dark:text-gold-light sm:text-2xl">
-                    {activeOccasion.label}
-                  </h3>
-                </div>
+            <div className="sticky top-24 rounded-3xl border border-[#E6D5DA] bg-gradient-to-b from-[#FCF7F8] to-[#F4E8EC] p-6 text-espresso-deep shadow-warm dark:border-gold/25 dark:from-[#1A1116] dark:to-[#0E0A0D] dark:text-[#F7F1F3] sm:p-7">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta dark:text-gold">
+                  {t.summaryEyebrow}
+                </p>
+                <h3 className="mt-1 font-serif text-xl font-semibold text-maroon dark:text-gold-light sm:text-2xl">
+                  {activeOccasion.label}
+                </h3>
               </div>
 
               <ul className="mt-5 space-y-2.5 border-y border-gold/25 py-4 text-sm text-espresso-deep/85 dark:border-gold/15 dark:text-[#F6EFE6]/85">
@@ -457,7 +447,7 @@ export function CustomizeCakeSection({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1F6F4A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#18583A]"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-terracotta-light dark:bg-[#9C4422] dark:hover:bg-[#B2512B]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     <span>

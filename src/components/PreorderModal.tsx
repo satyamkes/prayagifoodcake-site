@@ -202,7 +202,7 @@ export function PreorderModal({
             contact: customerPhone,
           },
           theme: {
-            color: "#5C1A2B",
+            color: "#6B213A",
           },
           config: {
             display: {
@@ -276,7 +276,7 @@ export function PreorderModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-gold/35 bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#0C090B] dark:text-[#F6EFE6] sm:rounded-3xl sm:p-7">
+      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#E6D9DD] bg-white p-5 text-espresso-deep shadow-card dark:border-gold/20 dark:bg-[#0F0B0E] dark:text-[#F7F1F3] sm:rounded-3xl sm:p-7">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-gold/25 pb-4 dark:border-gold/15">
           <div>
@@ -515,7 +515,7 @@ export function PreorderModal({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1F6F4A] hover:underline dark:text-emerald-300"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta hover:underline dark:text-gold-light"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 {t.whatsappFallback}

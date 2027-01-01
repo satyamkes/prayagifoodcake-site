@@ -3,37 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --bg-cream: #fbf3e7;
-  --maroon: #5c1a2b;
-  --espresso: #3a1208;
-  --espresso-deep: #2b1b1f;
-  --terracotta: #8a3a1b;
-  --gold: #c59d5f;
+  --bg-cream: #f7f2f4;
+  --maroon: #6b213a;
+  --espresso: #34232a;
+  --espresso-deep: #261a1f;
+  --terracotta: #a85068;
+  --gold: #c9a26b;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #faf6f0;
-  color: #2b1b1f;
+  background-color: #f7f2f4;
+  color: #261a1f;
 }
 
 html.dark {
-  background-color: #050406;
-  color: #f6efe6;
+  background-color: #070507;
+  color: #f7f1f3;
   color-scheme: dark;
 }
 
 body {
-  background-color: #faf6f0;
-  color: #2b1b1f;
+  background-color: #f7f2f4;
+  color: #261a1f;
   font-family: var(--font-poppins), system-ui, sans-serif;
   overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 html.dark body {
-  background-color: #050406;
-  color: #f6efe6;
+  background-color: #070507;
+  color: #f7f1f3;
 }
 
 @layer base {
@@ -72,9 +72,58 @@ html.dark body {
     transition: none;
   }
 
-  .revolving-light-beam {
+  .revolving-light-beam,
+  .revolving-light-beam-glow,
+  .loader-ring,
+  .loader-bar {
     animation: none !important;
   }
+}
+
+@keyframes loaderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+.loader-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgba(201, 162, 107, 0.15) 0deg,
+    #c9a26b 75deg,
+    #6b213a 150deg,
+    rgba(107, 33, 58, 0.12) 220deg,
+    transparent 360deg
+  );
+  animation: loaderSpin 2.2s linear infinite;
+}
+
+html.dark .loader-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgba(226, 199, 153, 0.12) 0deg,
+    #f2d8ae 85deg,
+    #c9a26b 160deg,
+    rgba(201, 162, 107, 0.15) 235deg,
+    transparent 360deg
+  );
+}
+
+.loader-bar {
+  width: 65%;
+  animation: loaderProgress 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes borderSpin {
@@ -95,10 +144,10 @@ html.dark body {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(197, 157, 95, 0.25) 15deg,
-    #c59d5f 45deg,
-    #5c1a2b 75deg,
-    #c59d5f 105deg,
+    rgba(201, 162, 107, 0.25) 15deg,
+    #c9a26b 45deg,
+    #6b213a 75deg,
+    #b45f74 105deg,
     transparent 145deg,
     transparent 360deg
   );
@@ -115,20 +164,38 @@ html.dark .revolving-light-beam {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(217, 185, 130, 0.2) 15deg,
-    #f6d99c 50deg,
-    #c59d5f 85deg,
-    rgba(217, 185, 130, 0.25) 115deg,
+    rgba(226, 199, 153, 0.22) 15deg,
+    #f2d8ae 50deg,
+    #c9a26b 80deg,
+    rgba(216, 154, 168, 0.45) 115deg,
     transparent 150deg,
     transparent 360deg
   );
   animation: borderSpin 4.8s linear infinite;
 }
 
+/* 3D Flip Card utilities for How to Preorder steps */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
 /* Sleek editorial arrow cursor for desktop fine-pointer devices */
 @media (pointer: fine) {
   body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%235C1A2B' stroke='%23FFFDF9' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23C59D5F' opacity='0.85'/%3E%3C/svg%3E") 3 2, auto;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%236B213A' stroke='%23FFFFFF' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23C9A26B' opacity='0.88'/%3E%3C/svg%3E") 3 2, auto;
   }
 
   a,
@@ -136,7 +203,7 @@ html.dark .revolving-light-beam {
   [role="button"],
   select,
   label[for] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%23C59D5F' stroke='%235C1A2B' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23FFFDF9' opacity='0.9'/%3E%3C/svg%3E") 3 2, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L20 10.5 L12.5 13 L10 20.5 Z' fill='%23C9A26B' stroke='%236B213A' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M5.5 4.5 L11.8 11.8 L17.2 10.2 Z' fill='%23FFFFFF' opacity='0.92'/%3E%3C/svg%3E") 3 2, pointer;
   }
 
   input,

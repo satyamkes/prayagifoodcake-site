@@ -275,6 +275,11 @@ export const COPY = {
       subtitle:
         "We hand-deliver fresh, chilled preorders across Prayagraj with dedicated coverage in:",
       areas: [
+        "Khuldabad",
+        "Chowk",
+        "Mundera",
+        "Sulem Sarai",
+        "Kareli",
         "Civil Lines",
         "Allahabad University Area",
         "Katra",
@@ -535,6 +540,11 @@ export const COPY = {
       subtitle:
         "हम प्रयागराज के इन प्रमुख क्षेत्रों में ताज़ा और ठंडे प्री-ऑर्डर केक खुद पहुंचाते हैं:",
       areas: [
+        "खुल्दाबाद",
+        "चौक",
+        "मुंडेरा",
+        "सुलेम सराय",
+        "करेली",
         "सिविल लाइंस",
         "इलाहाबाद यूनिवर्सिटी क्षेत्र",
         "कटरा",

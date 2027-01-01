@@ -8,7 +8,7 @@ interface TypewriterHeadlineProps {
 
 export function TypewriterHeadline({ phrases }: TypewriterHeadlineProps) {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [charCount, setCharCount] = useState(0);
+  const [charCount, setCharCount] = useState(() => phrases[0]?.length || 0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -23,7 +23,7 @@ export function TypewriterHeadline({ phrases }: TypewriterHeadlineProps) {
   // Reset cleanly when language changes the phrases array
   useEffect(() => {
     setPhraseIndex(0);
-    setCharCount(0);
+    setCharCount(phrases[0]?.length || 0);
     setIsDeleting(false);
   }, [phrases]);
 
